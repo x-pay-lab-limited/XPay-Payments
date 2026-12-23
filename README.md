@@ -1,0 +1,96 @@
+<div align="center">
+
+<img src="assets/logo.svg" width="80" height="80" alt="XPay" />
+
+# XPay for Grok Build
+
+### Bring payment context into your development workflow.
+
+Discover XPay capabilities, inspect x402 payment requirements and plan merchant integrations on **Base** and **BNB Chain**.
+
+[XPay website](https://x-pay.llc/) · [Developer documentation](https://facilitator-xpay.llc/docs) · [Tool reference](docs/TOOLS.md) · [Security and data handling](SECURITY.md)
+
+</div>
+
+## What you can do
+
+| Capability | Example request |
+| --- | --- |
+| Discover Base and BNB support | “Check XPay’s advertised capabilities on both networks.” |
+| Check facilitator status | “What does XPay currently report for its BNB facilitator?” |
+| Inspect payment requirements | “Compare this unsigned challenge against this resource, recipient and my 0.10 USDC ceiling.” |
+| Read a Base transaction record | “Look up this existing Base transaction in XPay.” |
+| Estimate paid API usage | “At 0.001 USDC per call, do 10,000 calls fit a 15 USDC budget?” |
+| Plan a merchant integration | “Help me integrate XPay payments on BNB with order reconciliation.” |
+
+Six read-only MCP tools, three slash commands and two focused skills. No account or API key is required for this plugin. Node.js 22 or newer must already be installed. There are no runtime dependencies or install scripts.
+
+## Install
+
+Review this repository and its [permissions](SECURITY.md), then install directly with Grok Build:
+
+```sh
+grok plugin install x-pay-lab-limited/xpay-grok-plugin --trust
+```
+
+For reproducible installations, replace the repository source with `x-pay-lab-limited/xpay-grok-plugin@<full-commit-sha>` using the exact public commit you reviewed. Installing directly does not imply inclusion or approval in xAI's official catalog.
+
+Start a new Grok session or reload the plugin from `/plugins`. Use `/mcps` to confirm the `xpay` server and its six tools appear. If `node` is not found, install a supported Node.js version from its official distribution and restart the host application.
+
+The bundled `.mcp.json` launches the packaged server using Grok's `${GROK_PLUGIN_ROOT}` path expansion. It contains no machine-specific path or secret. There is no hosted MCP service or IBM App ID requirement for this local stdio plugin.
+
+## Commands
+
+- `/xpay:discover` — inspect live network capabilities and facilitator reports.
+- `/xpay:review` — review an unsigned challenge against explicit expected terms.
+- `/xpay:integrate` — plan a network-specific merchant integration.
+
+Commands guide Grok to the bundled tools; they do not execute payments or modify your project automatically.
+
+## Payment flow and scope
+
+```mermaid
+flowchart LR
+    A[Grok Build] --> B[XPay plugin]
+    B --> C[Local requirement review and cost estimates]
+    B --> D[Public XPay capability and status reports]
+    B --> E[Existing Base transaction record]
+    C --> F[Review results and integration guidance]
+    D --> F
+    E --> F
+    F -. separate implementation .-> G[Merchant server and payer wallet]
+```
+
+The plugin helps developers understand and integrate XPay. It does **not** sign, authorize, submit, settle, refund or custody funds, create merchant credentials, access private merchant records or fetch paid resources. Authenticated `/verify` and `/settle` belong to the separate merchant payment integration described in the official guide. A valid requirement comparison is not payment approval. A transaction record is not independent on-chain validation, invoice association, proof of XPay attribution or proof of resource delivery.
+
+## Networks
+
+| Setting | Base | BNB Smart Chain |
+| --- | --- | --- |
+| Network | `eip155:8453` | `eip155:56` |
+| Asset | Native USDC | Binance-Peg USDC |
+| Token contract | `0x833589fcd6edb6e08f4c7c32d4f71b54bda02913` | `0x8ac76a51cc950d9822d68b83fe1ad97b32cd580d` |
+| Decimals | 6 | 18 |
+| Documented authorization | EIP-3009 | Permit2 |
+| Requirement inspection | Supported | Supported for offers declaring Permit2 |
+| XPay transaction-record lookup | Supported | Not exposed by this plugin |
+
+Check live capabilities before integrating. The plugin reports upstream status as untrusted, time-stamped data and fails with an explicit unconfirmed result if a request fails. It never substitutes sample data for a live result.
+
+## Permissions and privacy
+
+Only three tools use the network, all through fixed HTTPS GET routes on `facilitator-xpay.llc`. A transaction lookup transmits its public hash. The requirement and cost tools run locally. The plugin does not read user files, environment secrets or wallet data; it does not store activity or run background jobs. See [SECURITY.md](SECURITY.md) for the complete endpoint list, limits and data disclosures.
+
+## Test and review
+
+```sh
+node --test
+```
+
+Tests cover network/token/recipient/resource binding, spending ceilings, Base/BNB decimal differences, exact arithmetic, rejected input, endpoint restrictions, upstream failures and actual MCP subprocess requests. Live read-only checks are recorded separately in [verification](docs/VERIFICATION.md). No funded payment is needed or represented as part of these tests.
+
+## Support and licence
+
+Support: [support@x-pay.llc](mailto:support@x-pay.llc) · [XPay facilitator](https://facilitator-xpay.llc/).
+
+Software is distributed under the [MIT licence](LICENSE). XPay branding identifies the publisher. Grok and xAI are trademarks of their respective owners. This is an XPay-authored third-party integration; catalog review or inclusion does not establish an xAI partnership or endorsement.
