@@ -127,3 +127,14 @@ All arguments submitted to the hosted connector, including unsigned challenges, 
 The connector page is https://app-x-pay.llc/xpay-payments/. Both app-x-pay.llc and the facilitator website are XPay-operated services. The guide links the main XPay website and the facilitator documentation. No credential, account signup or payment is required to use the read-only tools. The publisher’s canonical source is this x-pay-lab-limited repository and questions can be sent to support@x-pay.llc.
 
 The hosted adapter passed 39 automated tests and nine live official MCP SDK checks on 23 December 2026. Tests made no payment or signing request. Hosted source publication makes the adapter reviewable; it does not establish a third-party security audit or marketplace approval.
+
+
+## Merchant Assistant and developer kit
+
+The separate [XPay Merchant Workspace](https://app-x-pay.llc/merchant/) connects a private merchant project to saved invoice drafts, payment-record creation and retrieval, and a Grok-powered integration assistant. The public plugin keeps its existing six read-only tools; it does not gain merchant credentials or payment permissions.
+
+The [Grok example](https://app-x-pay.llc/merchant/kit/grok-example.mjs) and [merchant API adapter](https://app-x-pay.llc/merchant/kit/merchant-adapter.mjs) are available for developers. The merchant adapter uses the documented project-scoped API at https://www.app-xpay.com/v1, stable order idempotency keys, exact decimal amounts and Base/BNB network mapping. Private credentials stay on the server.
+
+The workspace requires private owner access. Its Grok assistant uses public XPay tools only and cannot sign, transfer funds or read private merchant records. Saved invoice drafts and payment records are separate from payment execution; a reported paid status is not independent settlement proof, and no paid receipt or checkout link is manufactured. The initial model integration is capped to the owner-approved test allowance.
+
+Validation: seven automated workspace/adapter tests, local Cloudflare-runtime access and persistence checks, and a real Grok Responses API call to the public XPay MCP connector. The existing marketplace submission remains in review; integration availability does not imply platform approval or a partnership.
