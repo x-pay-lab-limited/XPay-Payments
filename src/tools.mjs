@@ -116,7 +116,7 @@ export function integrationGuide(network) {
     api_base: ORIGIN + n.prefix, capabilities_url: ORIGIN + n.prefix + '/supported',
     steps: [
       'Inspect current advertised capabilities and facilitator status.',
-      'Create a dedicated facilitator key in XPay Dashboard → Facilitator Access. Keep it in your server-side secret manager, outside this plugin and chat.',
+      'This read-only connector needs no credentials. A separate production merchant integration may require credentials; consult the official facilitator documentation and support, and keep any secrets outside this plugin and chat.',
       'Bind server-owned payment requirements to the order/resource, merchant recipient, network, token and exact amount.',
       'Use an established compatible x402 client and the payer’s wallet to authorize the exact terms. This plugin does not sign.',
       'Your server verifies through the matching /verify endpoint and checks isValid. Verification is not settlement.',
@@ -124,9 +124,7 @@ export function integrationGuide(network) {
       'Reconcile the expected on-chain transfer and fulfill each order once. A transaction record alone does not prove order association or delivery.'
     ],
     idempotency: network === 'base' ? 'Persist an order lock, use the documented Base Idempotency-Key mechanism and reconcile pending responses.' : 'Do not assume Base Idempotency-Key behavior. Persist an order lock and reconcile the BNB receipt before retrying.',
-    links: { documentation: ORIGIN + '/docs', developer_guide: 'https://github.com/xpayllc/xpayllc/blob/main/DEVELOPERS.md',
-      facilitator_access: 'https://www.app-xpay.com/dashboard/facilitator', api_catalog: 'https://www.api-xpay.com/',
-      merchant_extensions: 'https://github.com/x-pay-lab-limited/xpay-extensions', support: 'https://facilitator-xpay.llc/' },
+    links: { website: 'https://x-pay.llc/', documentation: ORIGIN + '/docs', facilitator: ORIGIN + '/', support: ORIGIN + '/' },
     payment_executed: false };
 }
 
