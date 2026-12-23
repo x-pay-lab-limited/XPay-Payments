@@ -30,10 +30,10 @@ Six read-only MCP tools, three slash commands and two focused skills. No account
 Review this repository and its [permissions](SECURITY.md), then install directly with Grok Build:
 
 ```sh
-grok plugin install x-pay-lab-limited/xpay-grok-plugin --trust
+grok plugin install x-pay-lab-limited/XPay-Payments --trust
 ```
 
-For reproducible installations, replace the repository source with `x-pay-lab-limited/xpay-grok-plugin@<full-commit-sha>` using the exact public commit you reviewed. Installing directly does not imply inclusion or approval in xAI's official catalog.
+For reproducible installations, replace the repository source with `x-pay-lab-limited/XPay-Payments@<full-commit-sha>` using the exact public commit you reviewed. Installing directly does not imply inclusion or approval in xAI's official catalog.
 
 Start a new Grok session or reload the plugin from `/plugins`. Use `/mcps` to confirm the `xpay` server and its six tools appear. If `node` is not found, install a supported Node.js version from its official distribution and restart the host application.
 
