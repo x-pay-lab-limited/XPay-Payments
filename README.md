@@ -138,3 +138,12 @@ The [Grok example](https://app-x-pay.llc/merchant/kit/grok-example.mjs) and [mer
 The workspace requires private owner access. Its Grok assistant uses public XPay tools only and cannot sign, transfer funds or read private merchant records. Saved invoice drafts and payment records are separate from payment execution; a reported paid status is not independent settlement proof, and no paid receipt or checkout link is manufactured. The initial model integration is capped to the owner-approved test allowance.
 
 Validation: seven automated workspace/adapter tests, local Cloudflare-runtime access and persistence checks, and a real Grok Responses API call to the public XPay MCP connector. The existing marketplace submission remains in review; integration availability does not imply platform approval or a partnership.
+
+
+### Completed wallet-payment acceptance test — 23 December 2026
+
+A separate, private [Base payment-test page](https://app-x-pay.llc/merchant/payment-test) completed the owner-approved **0.01 USDC** payment through the existing XPay facilitator. [View the confirmed Base transaction](https://basescan.org/tx/0x35af315748a8e733a6a6c1bc151dbb4171a8ab527a87f0c32664a8eb73a3b23b). The Circle USDC transfer, exact amount/recipient, XPay transaction sender, canonical receipt and confirmations were checked; the XPay public record reports SETTLED. This was an integration test, not customer-adoption or volume evidence.
+
+[Download the complete developer kit](https://app-x-pay.llc/merchant/kit/XPay-Developer-Kit.zip). The wallet flow uses the official x402 client and viem, private receiver-restricted facilitator access, trusted server terms, expiring one-use authorizations, explicit confirmation and a durable settlement lock. Fourteen automated checks cover the workspace, record adapter, payment authorization boundaries, duplicate-submission protection and receipt verification, including RPC fallback with chain validation.
+
+This does not add signing or settlement tools to the six-tool public Grok plugin. The private payment test remains limited to the specifically authorized 0.01 USDC Base transaction. A user-reported MetaMask security warning has been referred to MetaMask Support for human review; no security clearance is claimed. The existing Grok marketplace application is still in review.
