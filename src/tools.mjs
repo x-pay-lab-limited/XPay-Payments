@@ -1,6 +1,6 @@
 import https from 'node:https';
 
-export const VERSION = '1.0.0';
+export const VERSION = '1.1.0';
 export const ORIGIN = 'https://facilitator-xpay.llc';
 export const NETWORKS = Object.freeze({
   base: Object.freeze({ network: 'eip155:8453', prefix: '', decimals: 6,
