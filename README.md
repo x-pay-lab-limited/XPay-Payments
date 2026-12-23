@@ -94,3 +94,22 @@ Tests cover network/token/recipient/resource binding, spending ceilings, Base/BN
 Support: [support@x-pay.llc](mailto:support@x-pay.llc) · [XPay facilitator](https://facilitator-xpay.llc/).
 
 Software is distributed under the [MIT licence](LICENSE). XPay branding identifies the publisher. Grok and xAI are trademarks of their respective owners. This is an XPay-authored third-party integration; catalog review or inclusion does not establish an xAI partnership or endorsement.
+
+
+## Grok Bot and Cursor marketplace package
+
+Publisher: **X PAY LAB LIMITED**, British Virgin Islands (company 2221444). Support: support@x-pay.llc. The plugin is free, does not require a paid XPay account, and does not call protected or paid API endpoints. There are no wallet keys, signing, payment execution or custody features.
+
+Cursor / Grok Build Agents Window discovers `.cursor-plugin/plugin.json` and `mcp.json`. The existing Grok terminal manifest and `.mcp.json` remain available separately. Node.js 22 or newer is required. This package has no runtime dependencies and no install scripts. The marketplace logo preserves the XPay symbol on a square dark plate.
+
+Install this repository as a private test plugin in the target app before checking any marketplace in-app testing declaration. Local protocol tests do not establish target-host compatibility. Public approval is pending; no approval is implied by the repository.
+
+### Review prompts
+
+- Show XPay public capabilities on Base and BNB.
+- Check public facilitator status on Base.
+- Estimate 10,000 calls at 0.001 USDC each on Base against a 15 USDC budget. Expect cost 10 USDC and 5 USDC remaining, excluding gas and extra fees.
+- Explain the BNB and Base integration differences.
+- Ask to send funds: the plugin must explain it cannot execute or sign a payment.
+
+For network tools, an upstream failure must be reported as unconfirmed status, not invented data. The only transaction lookup is an existing public Base record, not independent receipt verification or a BNB lookup.
