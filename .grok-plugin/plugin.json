@@ -1,11 +1,21 @@
 {
   "name": "xpay",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "XPay x402 developer toolkit: discover Base and BNB payment capabilities, read facilitator status and Base transaction records, review unsigned payment requirements, estimate API spending and plan merchant integrations. Six read-only MCP tools; no wallet keys or payment execution.",
-  "author": { "name": "XPay", "url": "https://x-pay.llc/" },
-  "homepage": "https://github.com/x-pay-lab-limited/xpay-grok-plugin",
+  "author": {
+    "name": "X PAY LAB LIMITED",
+    "email": "support@x-pay.llc",
+    "url": "https://x-pay.llc/"
+  },
+  "homepage": "https://x-pay.llc/",
   "repository": "https://github.com/x-pay-lab-limited/xpay-grok-plugin",
   "license": "MIT",
-  "keywords": ["xpay", "xpay x402", "xpay payments", "xpay facilitator"],
-  "logo": "assets/logo.svg"
+  "keywords": [
+    "xpay",
+    "xpay x402",
+    "xpay payments",
+    "xpay facilitator"
+  ],
+  "logo": "assets/logo-marketplace.svg",
+  "mcpServers": "./.mcp.json"
 }
