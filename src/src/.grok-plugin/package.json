@@ -1,0 +1,10 @@
+{
+  "name": "xpay-grok-plugin",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "XPay x402 payment inspection and developer tools for Grok Build",
+  "license": "MIT",
+  "engines": { "node": ">=22" },
+  "scripts": { "test": "node --test", "start": "node src/server.mjs" }
+}
