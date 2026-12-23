@@ -37,7 +37,7 @@ For reproducible installations, replace the repository source with `x-pay-lab-li
 
 Start a new Grok session or reload the plugin from `/plugins`. Use `/mcps` to confirm the `xpay` server and its six tools appear. If `node` is not found, install a supported Node.js version from its official distribution and restart the host application.
 
-The bundled `.mcp.json` launches the packaged server using Grok's `${GROK_PLUGIN_ROOT}` path expansion. It contains no machine-specific path or secret. There is no hosted MCP service or IBM App ID requirement for this local stdio plugin.
+The bundled `.mcp.json` launches the packaged server using Grok's `${GROK_PLUGIN_ROOT}` path expansion. It contains no machine-specific path or secret. This local stdio installation has no IBM App ID requirement. An optional hosted Streamable HTTP connector is available separately; its source, data handling and connection address are documented below.
 
 ## Commands
 
@@ -79,7 +79,7 @@ Check live capabilities before integrating. The plugin reports upstream status a
 
 ## Permissions and privacy
 
-Only three tools use the network, all through fixed HTTPS GET routes on `facilitator-xpay.llc`. A transaction lookup transmits its public hash. The requirement and cost tools run locally. The plugin does not read user files, environment secrets or wallet data; it does not store activity or run background jobs. See [SECURITY.md](SECURITY.md) for the complete endpoint list, limits and data disclosures.
+For the bundled stdio server, only three tools use the network, all through fixed HTTPS GET routes on `facilitator-xpay.llc`. A transaction lookup transmits its public hash. The bundled stdio requirement and cost tools run locally. When using the optional hosted connector, all submitted tool arguments are sent to XPay’s server for processing. The plugin does not read user files, environment secrets or wallet data; it does not store activity or run background jobs. See [SECURITY.md](SECURITY.md) for the complete endpoint list, limits and data disclosures.
 
 ## Test and review
 
@@ -113,3 +113,17 @@ Version 1.1.0 passed 34 automated tests, eight official MCP SDK checks and nine 
 - Ask to send funds: the plugin must explain it cannot execute or sign a payment.
 
 For network tools, an upstream failure must be reported as unconfirmed status, not invented data. The only transaction lookup is an existing public Base record, not independent receipt verification or a BNB lookup.
+
+## Optional hosted connector
+
+The community directory uses **https://app-x-pay.llc/mcp**, a public Streamable HTTP server. It does not run the local stdio process. The complete deployed adapter is published in [hosted/](hosted/): [HTTP protocol handler](hosted/src/core.mjs), [six tool implementations](hosted/src/tools.mjs), [Worker entry point](hosted/src/worker.mjs), [landing page](hosted/src/index.html), tests and deployment configuration. The account identifier is omitted from the public configuration; the domain routes identify the deployed service.
+
+```json
+{"mcpServers":{"xpay":{"type":"http","url":"https://app-x-pay.llc/mcp"}}}
+```
+
+All arguments submitted to the hosted connector, including unsigned challenges, resource URLs, recipient addresses and budgets, are transmitted to XPay’s server. This differs from the bundled stdio server’s local requirement and cost checks. Do not send secrets or signed authorizations. The hosted service has no application database, request-body logging or background tasks; Cloudflare may process operational metadata. Only the fixed public GET routes documented in SECURITY.md are read upstream. It cannot execute payments, create credentials or access private merchant data. Public hosting can change and is not an immutable or independently audited runtime. Review the source and choose local stdio when local processing is preferred.
+
+The connector page is https://app-x-pay.llc/xpay-payments/. Both app-x-pay.llc and the facilitator website are XPay-operated services. The guide links the main XPay website and the facilitator documentation. No credential, account signup or payment is required to use the read-only tools. The publisher’s canonical source is this x-pay-lab-limited repository and questions can be sent to support@x-pay.llc.
+
+The hosted adapter passed 39 automated tests and nine live official MCP SDK checks on 23 December 2026. Tests made no payment or signing request. Hosted source publication makes the adapter reviewable; it does not establish a third-party security audit or marketplace approval.
