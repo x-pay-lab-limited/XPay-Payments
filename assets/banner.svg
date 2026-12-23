@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="640" viewBox="0 0 1600 640" role="img" aria-labelledby="title desc">
+<title id="title">XPay x402 developer tools</title><desc id="desc">XPay developer toolkit for Base and BNB Chain. Discover capabilities, inspect unsigned requirements, estimate API spending and plan integrations.</desc>
+<defs>
+ <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#080E0B"/><stop offset="1" stop-color="#142119"/></linearGradient>
+ <linearGradient id="lg" x1="0" y1="64" x2="64" y2="0" gradientUnits="userSpaceOnUse"><stop stop-color="#7ED321"/><stop offset="1" stop-color="#B6F55C"/></linearGradient>
+ <radialGradient id="glow"><stop stop-color="#96E23A" stop-opacity=".14"/><stop offset="1" stop-color="#96E23A" stop-opacity="0"/></radialGradient>
+ <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M48 0H0V48" fill="none" stroke="#FFFFFF" stroke-opacity=".035"/></pattern>
+</defs>
+<rect width="1600" height="640" rx="24" fill="url(#bg)"/><rect width="1600" height="640" rx="24" fill="url(#grid)"/>
+<ellipse cx="1250" cy="250" rx="480" ry="440" fill="url(#glow)"/>
+<path d="M0 0H1600" stroke="#96E23A" stroke-width="6"/>
+<g transform="translate(76 58) scale(1.05)"><g stroke-width="4" stroke-linejoin="round">
+      <path fill="#FFFFFF" stroke="#FFFFFF" d="M32,25 L13.5,6.5 L6.5,13.5 L25,32 Z" />
+      <path fill="url(#lg)" stroke="url(#lg)" d="M32,25 L50.5,6.5 L57.5,13.5 L39,32 Z" />
+      <path fill="#FFFFFF" stroke="#FFFFFF" d="M39,32 L57.5,50.5 L50.5,57.5 L32,39 Z" />
+      <path fill="url(#lg)" stroke="url(#lg)" d="M25,32 L6.5,50.5 L13.5,57.5 L32,39 Z" />
+    </g></g>
+<g font-family="Arial,Helvetica,sans-serif">
+ <text x="164" y="109" fill="#FFFFFF" font-size="43" font-weight="700" letter-spacing="-1.5">XPay</text>
+ <text x="80" y="197" fill="#AAEF65" font-size="17" font-weight="700" letter-spacing="3">x402 DEVELOPER TOOLS</text>
+ <text x="76" y="285" fill="#FFFFFF" font-size="70" font-weight="700" letter-spacing="-2.6">Payment context.</text>
+ <text x="76" y="369" fill="#FFFFFF" font-size="70" font-weight="700" letter-spacing="-2.6">Built for agents.</text>
+ <text x="80" y="426" fill="#AEB9B1" font-size="23">Understand payment requirements. Build with clarity.</text>
+ <rect x="80" y="482" width="107" height="44" rx="22" fill="#19271D" stroke="#344B34"/>
+ <circle cx="105" cy="504" r="5" fill="#96E23A"/><text x="121" y="511" fill="#EDF4ED" font-size="18">Base</text>
+ <rect x="201" y="482" width="163" height="44" rx="22" fill="#19271D" stroke="#344B34"/>
+ <circle cx="226" cy="504" r="5" fill="#96E23A"/><text x="242" y="511" fill="#EDF4ED" font-size="18">BNB Chain</text>
+ <text x="80" y="592" fill="#819086" font-size="16" letter-spacing="1.4">X PAY LAB LIMITED</text>
+ <rect x="967" y="123" width="550" height="376" rx="20" fill="#101A14" stroke="#354B38"/>
+ <path d="M967 182H1517" stroke="#2A3A2D"/>
+ <circle cx="998" cy="153" r="5" fill="#96E23A"/><text x="1015" y="159" fill="#DCE7DC" font-size="17">XPay toolkit</text>
+ <text x="998" y="233" fill="#718A75" font-size="13" letter-spacing="2">DISCOVER</text>
+ <text x="998" y="268" fill="#F6FAF6" font-size="25">Capabilities &amp; facilitator status</text>
+ <path d="M998 292H1486" stroke="#26382A"/>
+ <text x="998" y="329" fill="#718A75" font-size="13" letter-spacing="2">REVIEW</text>
+ <text x="998" y="364" fill="#F6FAF6" font-size="25">Unsigned payment requirements</text>
+ <path d="M998 388H1486" stroke="#26382A"/>
+ <text x="998" y="425" fill="#718A75" font-size="13" letter-spacing="2">PLAN</text>
+ <text x="998" y="460" fill="#F6FAF6" font-size="25">API spending &amp; integrations</text>
+ <text x="1242" y="542" fill="#9BAE9E" font-size="16" text-anchor="middle">Six read-only tools. Free to use.</text>
+</g></svg>
