@@ -1,6 +1,6 @@
 # Verification record
 
-Version: **1.0.0**. Checked **23 December 2026 (Malaysia time), 22 December 2026 23:54 UTC**.
+Version: **1.1.0**. Checked **23 December 2026**, including actual host execution at approximately 08:37 UTC.
 
 ## Automated functional checks
 
@@ -36,4 +36,22 @@ The Base transaction hash used was `0xc39d61e8b9448a3f3a12df5201b6b22b8ce10d0919
 
 No customer credentials, private keys, signed payment authorizations or production merchant records were used. No payments, settlements or refunds were initiated. The local fixtures are synthetic, and no new sales or transaction volume is claimed.
 
-The Grok desktop/CLI user interface has not been exercised in this verification environment. MCP compatibility was checked independently as described above; Grok configuration uses xAI's documented manifest and plugin-root conventions. These tests are functional evidence, not an independent security audit or xAI approval.
+## Actual host execution
+
+The official Cursor CLI / Grok Build legacy host **2026.12.15-99da7c2** loaded the production package and executed all six tools across **nine successful checks**:
+
+| Check | Result |
+| --- | --- |
+| Base capabilities | Passed; returned Base exact capabilities |
+| BNB capabilities | Passed; returned BNB exact/Permit2 capabilities |
+| Base facilitator status | Passed; live upstream reported healthy |
+| BNB facilitator status | Passed; live upstream reported healthy |
+| Existing Base transaction record | Passed; returned the existing confirmed record described above |
+| BNB integration guidance | Passed; eighteen-decimal USDC and Permit2 settings |
+| Spend estimate | Passed; 10 USDC estimate within 15 USDC budget |
+| Unsigned requirements at 0.001 USDC ceiling | Passed; matching_unsigned_requirements |
+| Same requirements at 0.0009 USDC ceiling | Passed; no_matching_offer |
+
+All actual tool outputs reported `payment_executed: false`. Only these six read-only plugin tools were approved in an isolated host workspace. Earlier attempts were blocked by missing execution approval; they are not counted as passing checks.
+
+Grok Bot’s separate interface was not exercised, and its runtime compatibility was disclosed to the marketplace reviewers. These are functional checks, not an independent security audit or marketplace approval. The submitted production package is **in review**; publication is pending.
