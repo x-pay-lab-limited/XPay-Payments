@@ -1,9 +1,9 @@
 {
-  "name": "xpay-grok-plugin",
+  "name": "xpay-payments",
   "version": "1.1.0",
   "private": true,
   "type": "module",
-  "description": "XPay x402 payment inspection and developer tools for Grok Build",
+  "description": "XPay Payments \u2014 x402 integration tools for Base and BNB Chain",
   "license": "MIT",
   "engines": {
     "node": ">=22"
