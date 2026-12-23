@@ -1,7 +1,7 @@
 {
   "name": "xpay",
   "version": "1.1.0",
-  "description": "XPay x402 developer toolkit: discover Base and BNB payment capabilities, read facilitator status and Base transaction records, review unsigned payment requirements, estimate API spending and plan merchant integrations. Six read-only MCP tools; no wallet keys or payment execution.",
+  "description": "XPay Payments: discover Base and BNB payment capabilities, read facilitator status and Base transaction records, review unsigned payment requirements, estimate API spending and plan merchant integrations. Six read-only MCP tools; no wallet keys or payment execution.",
   "author": {
     "name": "X PAY LAB LIMITED",
     "email": "support@x-pay.llc",
