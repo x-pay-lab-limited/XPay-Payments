@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/logo.svg" width="80" height="80" alt="XPay" />
+<img src="assets/banner.svg" width="100%" alt="XPay x402 developer tools — Payment context. Built for agents. Supporting Base and BNB Chain." />
 
 # XPay for Grok Build
 
@@ -102,7 +102,7 @@ Publisher: **X PAY LAB LIMITED**, British Virgin Islands (company 2221444). Supp
 
 Cursor / Grok Build Agents Window discovers `.cursor-plugin/plugin.json` and `mcp.json`. The existing Grok terminal manifest and `.mcp.json` remain available separately. Node.js 22 or newer is required. This package has no runtime dependencies and no install scripts. The marketplace logo preserves the XPay symbol on a square dark plate.
 
-Install this repository as a private test plugin in the target app before checking any marketplace in-app testing declaration. Local protocol tests do not establish target-host compatibility. Public approval is pending; no approval is implied by the repository.
+Version 1.1.0 passed 34 automated tests, eight official MCP SDK checks and nine actual tool checks through the official Cursor CLI / Grok Build legacy host. Grok Bot’s separate interface has not been tested. The production package has been submitted for Grok Bot and Cursor marketplace review; publication is pending. See the [verification record](docs/VERIFICATION.md) for scope and results.
 
 ### Review prompts
 
