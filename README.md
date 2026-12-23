@@ -2,7 +2,7 @@
 
 <img src="assets/banner.svg" width="100%" alt="XPay x402 developer tools — Payment context. Built for agents. Supporting Base and BNB Chain." />
 
-# XPay for Grok Build
+# XPay Payments
 
 ### Bring payment context into your development workflow.
 
