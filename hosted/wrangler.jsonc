@@ -1,0 +1,40 @@
+{
+  "name": "xpay-payments-mcp",
+  "main": "src/worker.mjs",
+  "compatibility_date": "2026-12-23",
+  "compatibility_flags": [
+    "nodejs_compat"
+  ],
+  "workers_dev": false,
+  "routes": [
+    {
+      "pattern": "mcp.app-x-pay.llc",
+      "custom_domain": true
+    },
+    {
+      "pattern": "app-x-pay.llc/mcp",
+      "zone_name": "app-x-pay.llc"
+    },
+    {
+      "pattern": "app-x-pay.llc/mcp/*",
+      "zone_name": "app-x-pay.llc"
+    },
+    {
+      "pattern": "app-x-pay.llc/xpay-payments*",
+      "zone_name": "app-x-pay.llc"
+    }
+  ],
+  "observability": {
+    "enabled": false
+  },
+  "rules": [
+    {
+      "type": "Text",
+      "globs": [
+        "**/*.html",
+        "**/*.svg"
+      ],
+      "fallthrough": true
+    }
+  ]
+}
